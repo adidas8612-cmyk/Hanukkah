@@ -104,9 +104,7 @@ addDoc,
 onSnapshot,
 query,
 where,
-getDocs,
-deleteDoc,
-doc
+getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -178,75 +176,22 @@ list.innerHTML="";
 
 let total = 0;
 
-snapshot.forEach((documentSnapshot)=>{
+snapshot.forEach((doc)=>{
 
-const guest = documentSnapshot.data();
+const guest = doc.data();
 
 total += Number(guest.count);
 
-const li = document.createElement("li");
+const li =
+document.createElement("li");
 
-li.innerHTML = `
-<div style="
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-">
-<span>
-${guest.name} - ${guest.count} משתתפים
-</span>
-
-<button style="
-width:auto;
-background:red;
-color:white;
-border:none;
-padding:5px 10px;
-border-radius:5px;
-cursor:pointer;
-">
-🗑️ מחק
-</button>
-</div>
-`;
-
-const deleteButton =
-li.querySelector("button");
-
-deleteButton.addEventListener(
-"click",
-async () => {
-
-const password =
-prompt("הזן סיסמת מנהל");
-
-if(password !== "Kovshi2026"){
-alert("סיסמה שגויה");
-return;
-}
-
-const confirmDelete =
-confirm(`למחוק את ${guest.name}?`);
-
-if(!confirmDelete) return;
-
-await deleteDoc(
-doc(
-db,
-"guests",
-documentSnapshot.id
-)
-);
-
-alert("נמחק בהצלחה");
-
-}
-);
+li.textContent =
+guest.name +
+" - " +
+guest.count +
+" משתתפים";
 
 list.appendChild(li);
-
-});
 
 });
 
