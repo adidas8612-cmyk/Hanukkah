@@ -184,14 +184,47 @@ const guest = doc.data();
 
 total += Number(guest.count);
 
-const li =
-document.createElement("li");
+const li = document.createElement("li");
 
-li.textContent =
-guest.name +
-" - " +
-guest.count +
-" משתתפים";
+li.innerHTML = `
+${guest.name} - ${guest.count} משתתפים
+<button style="
+margin-right:10px;
+background:red;
+color:white;
+border:none;
+border-radius:5px;
+padding:5px 10px;
+cursor:pointer;
+">
+🗑️ מחק
+</button>
+`;
+
+const deleteButton =
+li.querySelector("button");
+
+deleteButton.addEventListener(
+"click",
+async () => {
+
+const confirmDelete =
+confirm(
+`למחוק את ${guest.name}?`
+);
+
+if(!confirmDelete) return;
+
+await deleteDoc(
+doc(
+db,
+"guests",
+doc.id
+)
+);
+
+}
+);
 
 list.appendChild(li);
 
