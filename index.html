@@ -178,27 +178,37 @@ list.innerHTML="";
 
 let total = 0;
 
-snapshot.forEach((doc)=>{
+snapshot.forEach((documentSnapshot)=>{
 
-const guest = doc.data();
+const guest = documentSnapshot.data();
 
 total += Number(guest.count);
 
 const li = document.createElement("li");
 
 li.innerHTML = `
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+">
+<span>
 ${guest.name} - ${guest.count} משתתפים
+</span>
+
 <button style="
-margin-right:10px;
+width:auto;
 background:red;
 color:white;
 border:none;
-border-radius:5px;
 padding:5px 10px;
+border-radius:5px;
 cursor:pointer;
 ">
 🗑️ מחק
 </button>
+</div>
 `;
 
 const deleteButton =
@@ -208,10 +218,16 @@ deleteButton.addEventListener(
 "click",
 async () => {
 
+const password =
+prompt("הזן סיסמת מנהל");
+
+if(password !== "Kovshi2026"){
+alert("סיסמה שגויה");
+return;
+}
+
 const confirmDelete =
-confirm(
-`למחוק את ${guest.name}?`
-);
+confirm(`למחוק את ${guest.name}?`);
 
 if(!confirmDelete) return;
 
@@ -219,14 +235,18 @@ await deleteDoc(
 doc(
 db,
 "guests",
-doc.id
+documentSnapshot.id
 )
 );
+
+alert("נמחק בהצלחה");
 
 }
 );
 
 list.appendChild(li);
+
+});
 
 });
 
